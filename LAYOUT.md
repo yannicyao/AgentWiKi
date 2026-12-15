@@ -4,6 +4,11 @@
 
 ```text
 AgentWiKi/
+├── README.md                       使用说明
+├── kb                              Python 命令行入口
+├── agentwiki/                      管理工具实现
+├── requirements.txt                Python 依赖
+├── tests/                          CLI 集成测试
 ├── AGENTS.md                       Agent 的任务入口
 ├── PRINCIPLES.md                   现行原则与修订记录
 ├── DATA_MODEL.md                   资料、证据和版本的关系
@@ -21,7 +26,7 @@ AgentWiKi/
 │       └── snapshots/              按快照标识保存原始内容
 ├── _articles/                      按文章组织
 │   └── A001-内存模型/
-│       ├── drafts/                 按稿件保存正文、附件、取舍和审核意见
+│       ├── drafts/                 work/ 里编辑，按稿件 ID 保存候选稿和审核意见
 │       ├── releases/               按版本保存全部依据、确认记录和 Git 定位信息
 │       └── events/                 针对具体版本的失效与归档记录
 └── _indexes/                       可重建的 SQLite 索引，启用时生成

@@ -1,6 +1,6 @@
 # AgentWiKi 管理工具设计
 
-依据[原则总纲](../PRINCIPLES.md)、[数据模型](../DATA_MODEL.md)和[目录设计](../LAYOUT.md)。本阶段提供可校验的记录定义、可运行的 SQLite 建表脚本和[命令行接口设计](CLI.md)。命令尚未实现。
+依据[原则总纲](../PRINCIPLES.md)、[数据模型](../DATA_MODEL.md)和[目录设计](../LAYOUT.md)。使用 [Python CLI](../kb) 管理资料，命令示例见[操作手册](CLI.md)。
 
 以一篇 CUDA 笔记为例，收集后先有来源 S001 和获取记录 G001。整理者在稿件 M001 里写明哪些段落采用了 G001。本人确认并发布后，读者只需打开 `knowledge/CUDA/内存模型/README.md`。审核者可以从发布记录追溯到 M001、G001 和原文位置。
 
@@ -22,7 +22,9 @@
 | `releases/<版本>/release.json` | release | 发布次序、稿件 ID、发布时间、完整 Git 提交标识和当时的正文路径 |
 | `events/<版本>/<事件序号>.json` | event | 局部失效、整篇失效或归档的范围、理由、证据和时间 |
 
-稿件目录包含 `README.md`、可选的 `assets/` 和管理记录。正式发布时将定稿的 `manuscript.json`、`approval.json` 及已有的 `reviews/` 一并归入对应的发布目录。每版都有完整取舍，旧版正文与附件从 Git 取回。首次起草的 `base_seq` 为 0，修订时填写所依据的实际发布次序。只有进入候选阶段才要求全部字段齐备。
+在 `drafts/work/` 编辑正文、附件和取舍。工具用 `base.json` 记录起草时的版本、失效事件序号及入口，用 `prepared.json` 跟踪最近一次准备的候选稿、取舍和来源校验值。准备后会生成独立的候选稿目录，包含 `README.md`、可选的 `assets/` 和管理记录。
+
+正式发布时将定稿的 `manuscript.json`、`approval.json` 及已有的 `reviews/` 一并归入对应的发布目录。每版都有完整取舍，旧版正文与附件从 Git 取回。首次起草的 `base_seq` 为 0，修订时填写所依据的实际发布次序。只有进入候选阶段才要求全部字段齐备。
 
 ### 获取与取舍示例
 
@@ -70,7 +72,7 @@
 
 ## SQLite 索引
 
-[建表脚本](index.sql)仅用于新的索引库。目标路径为 `_indexes/agentwiki.sqlite`。查询时工具使用以下三组表。
+[建表脚本](index.sql)仅用于新的索引库。目标路径为 `_indexes/agentwiki.sqlite`。除了以下三组业务表，`cache_state` 用文件路径、大小和时间戳分别检查查阅与管理索引是否过期。
 
 | 用途 | 表 | 约束 |
 | --- | --- | --- |
@@ -98,4 +100,4 @@ SQLite 负责关系和次序约束。确认的真实性、Git 提交是否存在
 
 ## 验证
 
-运行 `python3 design/test_design.py -v`。测试使用 Python 的 sqlite3 和 jsonschema 4，在内存中验证记录、表约束和两个视图。测试数据只用于设计验证，不会创建知识条目、发布版本或持久数据库。
+运行 `python3 design/test_design.py -v` 校验记录、表约束和两个视图。运行 `python3 tests/test_cli.py -v` 在独立的临时 Git 仓库中测试实际命令。两组测试都不会向当前知识库写入样例。

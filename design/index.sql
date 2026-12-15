@@ -3,6 +3,8 @@ PRAGMA foreign_keys = ON;
 BEGIN;
 PRAGMA user_version = 1;
 
+CREATE TABLE cache_state (name TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+
 CREATE TABLE sources (
     source_id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
